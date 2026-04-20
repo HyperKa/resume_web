@@ -1,0 +1,49 @@
+
+spring:
+  application:
+    name: testing-hub
+  profiles:
+    active: dev
+
+  # БД
+  datasource:
+    url: jdbc:postgresql://localhost:5432/testing_hub
+    username: postgres  # В проде данные СКРЫТЬ
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 10000
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: update  # Для Sprint 1; в Sprint 2+ → Flyway
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # WebClient таймауты
+  webclient:
+    timeout: 5s
+
+  # HTMX + Thymeleaf
+  thymeleaf:
+    cache: false  # dev-only
+    prefix: classpath:/templates/
+    suffix: .html
+
+# Приложение
+app:
+  security:
+    allowed-hosts: localhost,127.0.0.1,*.internal
+  test:
+    max-concurrent-runs: 3
+    timeout-seconds: 5
+
+# Логирование (фильтрация секретов)
+logging:
+  level:
+    org.example.web_test_openapi: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
